@@ -120,7 +120,11 @@ def main(nelx,nely,volfrac,penal,rmin,ft):
 	# save the optimized structured
 	op_structure = xPhys.reshape((nelx,nely)).T
 	# save op_structure to a file under results folder using np.savetxt
-
+	import os
+	os.makedirs("./results", exist_ok=True)
+	np.savetxt("./results/op_structure.txt", op_structure, fmt="%.6f")
+	np.save("./results/op_structure.npy", op_structure)
+	print("Voxel data saved successfully.")
 	#raw_input("Press any key...")
 #element stiffness matrix
 def lk():
